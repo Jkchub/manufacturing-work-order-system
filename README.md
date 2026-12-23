@@ -30,16 +30,25 @@ Copy-Item src/main/resources/application-local.properties.example src/main/resou
 
 编辑 `src/main/resources/application-local.properties`，填写本机 MySQL 的地址、数据库名和本地账号。该文件已加入 Git 忽略规则。
 
-首次运行时，在同一个 PowerShell 窗口设置两个演示角色账号。以下值只保存在当前终端环境中，请自行替换为本地测试值：
+登录使用以下演示账号：
+
+| 角色 | 账号 | 密码 |
+| --- | --- | --- |
+| 管理员 | `admin` | `123456` |
+| 生产员工 | `worker` | `123456` |
+
+首次运行时，在同一个 PowerShell 窗口设置演示账号环境变量：
 
 ```powershell
-$env:AUTH_ADMIN_USERNAME = '本地管理员账号'
-$env:AUTH_ADMIN_PASSWORD = '本地管理员密码'
-$env:AUTH_WORKER_USERNAME = '本地员工账号'
-$env:AUTH_WORKER_PASSWORD = '本地员工密码'
+$env:AUTH_ADMIN_USERNAME = 'admin'
+$env:AUTH_ADMIN_PASSWORD = '123456'
+$env:AUTH_WORKER_USERNAME = 'worker'
+$env:AUTH_WORKER_PASSWORD = '123456'
 ```
 
-启动后端和前端后，打开 `http://localhost:5173` 登录。后端提供 `POST /api/auth/login`、`GET /api/auth/me` 和 `POST /api/auth/logout`；开发前端通过 Vite 将 `/api` 请求代理到后端。账号仅在内存中初始化，密码以 BCrypt 编码后参与校验，重启后仍从本地环境变量读取。
+这些是公开的本地演示账号，仅用于开发和测试。账号在后端启动时从环境变量加载，密码以 BCrypt 编码后参与校验。
+
+启动后端和前端后，打开 `http://localhost:5173` 登录。后端提供 `POST /api/auth/login`、`GET /api/auth/me` 和 `POST /api/auth/logout`；开发前端通过 Vite 将 `/api` 请求代理到后端。账号仅在内存中初始化，重启后仍从本地环境变量读取。
 
 ```powershell
 .\mvnw.cmd clean verify
